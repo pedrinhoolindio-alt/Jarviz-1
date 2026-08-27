@@ -1,0 +1,4 @@
+node_modules/
+.env
+agenda.json
+npm-debug.log

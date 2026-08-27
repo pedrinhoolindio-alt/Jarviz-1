@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="boot-overlay" id="bootOverlay">
+  <div class="wordmark boot-wordmark">JARVI<span>S</span></div>
+  <button class="boot-btn" id="bootBtn">LIGAR</button>
+  <div class="boot-caption">toque para iniciar</div>
+</div>
+
+<div class="panel-overlay" id="panelOverlay"></div>
+
+<div id="appRoot">
+  <header>
+    <div class="wordmark">JARVI<span>S</span></div>
+    <div class="status-row">
+      <div class="status-pill"><div class="status-dot" id="statusDot"></div><span id="statusText">EM ESPERA</span></div>
+      <button class="icon-btn" id="agendaToggle" title="Agenda e lembretes">📋<span class="badge" id="agendaBadge" style="display:none;">0</span></button>
+      <button class="icon-btn" id="micToggle" title="Sempre ouvindo (diga 'Jarvis')">🎙️</button>
+      <button class="icon-btn active" id="voiceToggle" title="Ativar/desativar voz do Jarvis">🔊</button>
+      <button class="icon-btn" id="clearBtn" title="Limpar conversa">⟲</button>
+    </div>
+  </header>
+
+  <div class="orb-wrap">
+    <div class="orb" id="orb">
+      <svg viewBox="0 0 88 88">
+        <circle class="ring" cx="44" cy="44" r="40"></circle>
+        <circle class="ring" cx="44" cy="44" r="32"></circle>
+        <g id="ticks"></g>
+      </svg>
+      <div class="core" id="core"></div>
+    </div>
+    <div class="orb-caption" id="caption">Pronto, Pedro.</div>
+  </div>
+
+  <main id="main">
+    <div class="feed" id="feed">
+      <div class="empty-state">
+        Diga <b>"Jarvis"</b> seguido do seu pedido, ou digite abaixo.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="input-row">
+      <input type="text" id="textInput" placeholder="Fale com o Jarvis..." autocomplete="off">
+      <button class="round-btn send" id="sendBtn" title="Enviar">➤</button>
+    </div>
+    <div class="unsupported-note" id="unsupportedNote" style="display:none;">
+      Reconhecimento de voz não suportado neste navegador — use o Chrome para falar com o Jarvis. O texto continua funcionando normalmente.
+    </div>
+  </footer>
+</div>
+
+<div id="agendaPanel">
+  <div class="panel-header">
+    <h3>Agenda</h3>
+    <button class="icon-btn" id="panelClose" title="Fechar">✕</button>
+  </div>
+  <div class="panel-body">
+    <div class="notif-banner" id="notifBanner" style="display:none;">
+      <span>Ativar notificações do navegador para avisos visuais além da voz.</span>
+      <button id="notifBtn">Ativar</button>
+    </div>
+
+    <div class="quick-add">
+      <input type="text" id="qaTitle" placeholder="Título (ex: tomar remédio)">
+      <div class="row">
+        <select id="qaType">
+          <option value="lembrete">🔔 Lembrete</option>
+          <option value="compromisso">📅 Compromisso</option>
+        </select>
+        <select id="qaRecurring">
+          <option value="nenhuma">Não repete</option>
+          <option value="diaria">Todo dia</option>
+          <option value="semanal">Toda semana</option>
+        </select>
+      </div>
+      <input type="datetime-local" id="qaDatetime">
+      <button id="qaAdd">Adicionar</button>
+    </div>
+
+    <div>
+      <div class="agenda-section-label">Pendentes</div>
+      <div class="agenda-list" id="agendaListPending"></div>
+    </div>
+
+    <div id="agendaDoneWrap" style="display:none;">
+      <div class="agenda-section-label">Concluídos</div>
+      <div class="agenda-list" id="agendaListDone"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

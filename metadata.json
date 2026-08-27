@@ -1,0 +1,10 @@
+{
+  "name": "Jarvis",
+  "description": "Assistente pessoal Jarvis (voz + agenda) com Claude e ElevenLabs.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
